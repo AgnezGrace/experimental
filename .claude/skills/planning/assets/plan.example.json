@@ -1,0 +1,37 @@
+{
+  "goal": "Deliver a digital exhibition catalog with the approved artwork order and credits.",
+  "requirements": {
+    "R1": "Every selected work appears once in curator-approved order.",
+    "R2": "Each displayed credit matches the approved spelling."
+  },
+  "initial": ["selection", "credit-records", "images"],
+  "steps": [
+    {
+      "id": "sequence",
+      "action": "Record the ordered artwork IDs from the curator's selection.",
+      "after": [],
+      "needs": ["selection"],
+      "produces": ["ordered-ids"],
+      "checks": [{"expect": "The number of distinct IDs equals the selection count.", "covers": []}]
+    },
+    {
+      "id": "credits",
+      "action": "Match image IDs to their approved credits.",
+      "after": [],
+      "needs": ["credit-records", "images"],
+      "produces": ["credit-map"],
+      "checks": [{"expect": "Every image ID has an approved credit.", "covers": []}]
+    },
+    {
+      "id": "catalog",
+      "action": "Assemble the catalog and open the result in the target reader.",
+      "after": ["sequence", "credits"],
+      "needs": ["ordered-ids", "credit-map", "images"],
+      "produces": ["catalog-file"],
+      "checks": [
+        {"expect": "Visible IDs match the curator's selection in order and count.", "covers": ["R1"]},
+        {"expect": "Each displayed credit matches its approved record character for character.", "covers": ["R2"]}
+      ]
+    }
+  ]
+}
