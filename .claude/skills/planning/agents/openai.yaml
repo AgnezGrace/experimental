@@ -1,4 +1,0 @@
-interface:
-  display_name: "Planning"
-  short_description: "Clarify requirements and check plans before building"
-  default_prompt: "Use $planning to clarify the outcome, test the constraints, and plan my project."
