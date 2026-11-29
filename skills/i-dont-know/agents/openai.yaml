@@ -1,0 +1,4 @@
+interface:
+  display_name: "I-don't-know"
+  short_description: "Build task-focused, responsive product interfaces"
+  default_prompt: "Use $i-dont-know to review this interface and fix the obstacles in its main workflow."

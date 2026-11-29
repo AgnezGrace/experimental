@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- Evaluation fixture. The first save intentionally fails after a simulated delay. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft request · Equipment desk</title>
+<style>
+  :root {
+    color-scheme: light;
+    --graphite: #242b33;
+    --ink: #202832;
+    --muted: #515e6d;
+    --blue: #174785;
+    --blue-strong: #123865;
+    --danger: #8d2d32;
+    --rule: #cbd2da;
+    --canvas: #f2f4f7;
+    --focus: #1365bc;
+    font: 100%/1.5 "Inter","Roboto",system-ui,sans-serif;
+    color: var(--ink);
+    background: var(--canvas);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  h1, p, ol { margin: 0; }
+  h1, h2, .brand, button { overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.045em; line-height: 1.15; }
+  :where(button,input) { font: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .mast { background: var(--graphite); color: white; }
+  .mast > div, main { width: min(100% - 2.5rem, 52rem); margin-inline: auto; }
+  .mast > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5rem; }
+  .brand { display: flex; align-items: center; gap: .65rem; padding: 1rem 0; font-size: 1.05rem; font-weight: 750; letter-spacing: -.025em; }
+  svg { width: 1.3em; height: 1.3em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .brand svg { width: 1.6rem; height: 1.6rem; }
+  nav { display: flex; align-self: stretch; flex-wrap: wrap; gap: .75rem; }
+  nav a { display: flex; align-items: center; padding: .65rem .45rem; min-height: 46px; border-bottom: 3px solid transparent; color: #d5dde7; text-decoration: none; font-weight: 580; }
+  nav a[aria-current] { border-color: #9bc4ff; color: #fff; }
+  nav a:hover { color: white; text-decoration: underline; text-underline-offset: .22em; }
+  nav a:focus-visible { outline-color: #a6d0ff; outline-offset: -3px; }
+  main { padding-block: clamp(2rem, 6vw, 4.5rem) max(2rem, env(safe-area-inset-bottom)); }
+  .paper { background: #fff; border: 1px solid var(--rule); border-top: .32rem solid var(--blue); }
+  .sheet-head, form, .tail, .history-body, .empty { padding: clamp(1.2rem, 4vw, 2.75rem); }
+  .sheet-head { padding-bottom: 1.65rem; border-bottom: 1px solid var(--rule); }
+  .item { margin-block-start: .75rem; color: var(--muted); }
+  label { display: block; font-weight: 650; margin-bottom: .45rem; }
+  input { display: block; min-width: 0; width: 100%; max-width: 36rem; padding: .7rem .85rem; border: 1px solid #788695; border-radius: .3rem; color: var(--ink); background: white; }
+  input[aria-invalid=true] { border-color: var(--danger); }
+  #invalid { margin: .4rem 0; color: var(--danger); }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1.25rem; }
+  button { display: inline-flex; justify-content: center; align-items: center; gap: .45rem; padding: .62rem 1rem; min-height: 46px; border: 1px solid transparent; border-radius: .3rem; cursor: pointer; font-weight: 650; line-height: 1.35; }
+  button:active { box-shadow: inset 0 0 0 2px currentColor; }
+  .primary { color: white; background: var(--blue); }
+  .primary:hover { background: var(--blue-strong); }
+  .primary[aria-disabled=true] { cursor: wait; background: #445b79; }
+  .quiet { color: var(--danger); background: transparent; text-decoration: underline; text-underline-offset: .19em; padding-inline: .25rem; }
+  .quiet:hover { color: #602029; }
+  .tail { border-top: 1px solid var(--rule); padding-block: .65rem; }
+  #status { color: var(--muted); overflow-wrap: anywhere; }
+  #status[data-kind=error] { color: var(--danger); }
+  dialog { position: fixed; width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: clamp(1.25rem,4vw,2rem); border: 1px solid var(--graphite); border-top: .32rem solid var(--danger); border-radius: .35rem; color: var(--ink); background: white; }
+  dialog::backdrop { background: rgb(24 31 42 / .67); }
+  dialog h2 { margin: 0; line-height: 1.2; }
+  dialog p { margin-top: .75rem; overflow-wrap: anywhere; }
+  .neutral { background: white; color: var(--ink); border-color: #788695; }
+  .danger { background: var(--danger); color: white; }
+  .empty p { margin-top: .7rem; color: var(--muted); }
+  .history-body { list-style: none; padding-block: .6rem; }
+  .history-body li { padding-block: 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; align-items: baseline; }
+  .history-body li + li { border-top: 1px solid var(--rule); }
+  .history-body strong, .history-body p { min-width: 0; overflow-wrap: anywhere; }
+  .history-body p { color: var(--muted); grid-column: 1/-1; }
+  time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  @media(max-width: 35rem) {
+    .mast > div { display: block; }
+    .brand { padding-block-end: .3rem; }
+    nav { gap: 1.25rem; }
+    .history-body li { display: flex; flex-direction: column; }
+    time { order: 1; }
+  }
+  @media(max-width: 23rem) { .mast > div, main { width: calc(100% - 1.5rem); } }
+</style>
+</head>
+<body>
+<header class="mast"><div>
+  <span class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V4h8v4M3 12h18m-11 0v2h4v-2"/></svg>Equipment desk</span>
+  <nav aria-label="Equipment desk"><a id="draft-link" href="#draft" aria-current="page">Draft request</a><a id="history-link" href="#history">History</a></nav>
+</div></header>
+<main>
+  <section id="draft-view" class="paper" aria-labelledby="draft-title">
+    <header class="sheet-head"><h1 id="draft-title" tabindex="-1">Edit equipment request</h1><p class="item">Portable projector · 1 unit</p></header>
+    <form id="editor" novalidate>
+      <label for="name">Request name</label>
+      <input id="name" name="name" type="text" value="Projector for staff training" required>
+      <p id="invalid" hidden>Enter a request name.</p>
+      <div class="actions">
+        <button class="primary" id="save" type="submit">Save changes</button>
+        <p id="status" role="status" aria-atomic="true"></p>
+      </div>
+    </form>
+    <div class="tail"><button id="discard" type="button" class="quiet">Discard draft</button></div>
+  </section>
+  <section id="empty-view" class="paper empty" aria-labelledby="empty-title" hidden>
+    <h1 id="empty-title" tabindex="-1">Draft discarded</h1><p>This request is recorded in History.</p>
+  </section>
+  <section id="history-view" class="paper" aria-labelledby="history-title" hidden>
+    <header class="sheet-head"><h1 id="history-title" tabindex="-1">Request history</h1></header>
+    <ol id="events" class="history-body" aria-label="Request activity, most recent first"></ol>
+  </section>
+</main>
+<dialog id="decision" aria-labelledby="decision-title" aria-describedby="consequence">
+  <h2 id="decision-title">Discard this draft?</h2>
+  <p id="consequence"></p>
+  <div class="actions"><button type="button" id="keep" class="neutral" autofocus>Keep editing</button><button type="button" id="confirm-discard" class="danger">Discard draft</button></div>
+</dialog>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const field = byId('name');
+  const saveButton = byId('save');
+  const decision = byId('decision');
+  const draft = { name: field.value };
+  let currentDraft = draft;
+  let inFlight = false;
+  let attempts = 0;
+  const activity = [];
+
+  function addEvent(title, detail) {
+    activity.unshift({ title, detail, at: new Date() });
+    const list = byId('events');
+    list.replaceChildren();
+    for (const event of activity) {
+      const row = document.createElement('li');
+      const heading = document.createElement('strong');
+      const description = document.createElement('p');
+      const time = document.createElement('time');
+      heading.textContent = event.title;
+      description.textContent = event.detail;
+      time.dateTime = event.at.toISOString();
+      time.textContent = event.at.toLocaleString('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      row.append(heading, time, description);
+      list.append(row);
+    }
+  }
+
+  async function saveLocally(target, name) {
+    const attempt = ++attempts;
+    await new Promise(resolve => setTimeout(resolve, 500));
+    if (attempt === 1) throw new Error('Temporary save failure');
+    if (target !== currentDraft) return;
+    target.name = name;
+    addEvent('Draft saved', name);
+  }
+
+  function route(moveFocus) {
+    if (decision.open) decision.close();
+    const history = location.hash === '#history';
+    byId('history-view').hidden = !history;
+    byId('draft-view').hidden = history || !currentDraft;
+    byId('empty-view').hidden = history || !!currentDraft;
+    const selected = history ? 'history-link' : 'draft-link';
+    for (const id of ['draft-link', 'history-link']) {
+      if (id === selected) byId(id).setAttribute('aria-current','page');
+      else byId(id).removeAttribute('aria-current');
+    }
+    document.title = (history ? 'History' : 'Draft request') + ' · Equipment desk';
+    if (moveFocus) byId(history ? 'history-title' : currentDraft ? 'draft-title' : 'empty-title').focus();
+  }
+
+  function status(message, kind = '') {
+    byId('status').dataset.kind = kind;
+    byId('status').textContent = message;
+  }
+  function markInvalid(invalid) {
+    byId('invalid').hidden = !invalid;
+    if (invalid) {
+      field.setAttribute('aria-invalid','true');
+      field.setAttribute('aria-describedby','invalid');
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
+  }
+
+  field.addEventListener('input', () => {
+    if (field.value.trim()) markInvalid(false);
+    if (!inFlight) status(field.value === currentDraft.name ? '' : 'Unsaved changes');
+  });
+
+  byId('editor').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (inFlight || !currentDraft) return;
+    const name = field.value.trim();
+    if (!name) {
+      status('');
+      markInvalid(true);
+      field.focus();
+      return;
+    }
+    const target = currentDraft;
+    const submitted = field.value;
+    inFlight = true;
+    markInvalid(false);
+    saveButton.setAttribute('aria-disabled','true');
+    saveButton.textContent = 'Saving…';
+    status('Saving changes…');
+    try {
+      await saveLocally(target, name);
+      if (target !== currentDraft) return;
+      if (field.value === submitted) field.value = name;
+      status(field.value === name ? 'Changes saved.' : 'Earlier changes saved. Your latest edits are unsaved.');
+    } catch {
+      if (target === currentDraft) status('Save failed. Your edits are here. Try saving again.', 'error');
+    } finally {
+      inFlight = false;
+      saveButton.removeAttribute('aria-disabled');
+      saveButton.textContent = 'Save changes';
+    }
+  });
+
+  byId('discard').addEventListener('click', () => {
+    const displayedName = field.value.trim() || currentDraft.name;
+    byId('consequence').textContent = '“' + displayedName + '” will be permanently discarded. You cannot undo this.';
+    decision.showModal();
+  });
+  byId('keep').addEventListener('click', () => decision.close());
+  byId('confirm-discard').addEventListener('click', () => {
+    const name = currentDraft.name;
+    currentDraft = null;
+    decision.close();
+    addEvent('Draft discarded', name);
+    route(true);
+  });
+  window.addEventListener('hashchange', () => route(true));
+  addEvent('Draft created', currentDraft.name);
+  route(false);
+</script>
+</body>
+</html>
