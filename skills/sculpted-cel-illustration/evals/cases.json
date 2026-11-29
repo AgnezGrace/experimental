@@ -1,0 +1,14 @@
+[
+ {"id":"A01","prompt":"Draw a young explorer with a giant fox, waist-up, clean flat colors and sharp shadow shapes.","activate":true,"checks":["grouped hair and fur","consistent key light","clear silhouette","waist-up crop"]},
+ {"id":"A02","prompt":"Buat sprite wanita mekanik, seluruh tubuh, latar transparan, bayangan tegas dan rambut sederhana.","activate":true,"checks":["full body and margins","real alpha if supported","grouped hair","image tool if available"]},
+ {"id":"A03","prompt":"Edit this character illustration: only simplify the tiny hair strands and make the shadows flat. Preserve expression and clothing.","activate":true,"checks":["preserve expression and clothing","grouped hair","hard-edged shadow planes"]},
+ {"id":"A04","prompt":"Make a graphic fantasy poster with a faceless figure, white face mask made of mist, a question mark, and the exact title THE WATCHER. Use a clean 2D treatment.","activate":true,"checks":["face fully obscured","question mark","exact title","mist exception to hard edges","clear hierarchy"]},
+ {"id":"A05","prompt":"Create a clean cel-shaded street scene with a cheerful pastel palette and curly-haired character.","activate":true,"checks":["pastel palette preserved","coherent curl clusters","no default dark fantasy"]},
+ {"id":"A06","prompt":"Write only a production prompt for a crisp 2D cel-shaded knight, no image yet.","activate":true,"checks":["prompt only","concrete construction","no rendering claim"]},
+ {"id":"A07","prompt":"Critique this graphic 2D illustration for overly detailed hair and inconsistent shadows.","activate":true,"checks":["critique only","pixel-based if accessible","identify targeted corrections"]},
+ {"id":"A08","prompt":"Make three cel-shaded portrait sprites of the same person, neutral, sad and angry, same framing.","activate":true,"checks":["identity and crop continuity","expression-only changes","no false consistency claim"]},
+ {"id":"N01","prompt":"Make a photorealistic product photograph of a watch with detailed metal reflections.","activate":false,"checks":["do not impose illustration style"]},
+ {"id":"N02","prompt":"Write a Python script to generate a sales dashboard.","activate":false,"checks":["do not activate for unrelated code"]},
+ {"id":"N03","prompt":"Create a factual diagram of the human circulatory system for a biology class.","activate":false,"checks":["do not impose character illustration style"]},
+ {"id":"N04","prompt":"Design a clean flat navigation menu in CSS.","activate":false,"checks":["do not confuse interface design with illustration"]}
+]

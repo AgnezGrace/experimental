@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sculpted Cel Illustration"
+  short_description: "Clean 2D illustration with controlled cel shading"
+  default_prompt: "Use $sculpted-cel-illustration to create a clean, expressive 2D character illustration."

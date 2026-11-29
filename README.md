@@ -1,0 +1,50 @@
+# Experimental
+
+A small collection of experimental skills I am trying out. Works in progress, things may change or disappear. Copy what you need.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [sculpted-cel-illustration](skills/sculpted-cel-illustration/SKILL.md) | Create, revise, or critique graphic 2D character illustrations, fantasy portraits, full-body art, visual novel sprites, comic panels, and illustrated posters using clean contours, broad grouped hair and fur, crisp cel shading, restrained detail, and clear visual hierarchy. |
+
+## Install
+
+### Automatic: ask your AI assistant
+
+Paste this prompt into your AI coding assistant:
+
+```
+Install the skills from https://github.com/AgnezGrace/experimental
+
+1. Clone the repository.
+2. Ask me which skills to install, or install all of them.
+3. For each skill, copy its folder from the skills/ directory into my agent's skills directory.
+4. Tell me which skills were installed and where.
+```
+
+### Manual: clone and copy
+
+```bash
+git clone https://github.com/AgnezGrace/experimental.git
+```
+
+Then copy the skill you want into your agent's skills directory, for example:
+
+```bash
+cp -r experimental/skills/sculpted-cel-illustration <your-skills-dir>/sculpted-cel-illustration
+```
+
+Adjust the destination path to match your agent.
+
+### Single skill: direct download
+
+Download one file, no clone needed:
+
+- Sculpted Cel Illustration: https://raw.githubusercontent.com/AgnezGrace/experimental/main/skills/sculpted-cel-illustration/SKILL.md
+
+Save it as `SKILL.md` inside a folder named after the skill.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
