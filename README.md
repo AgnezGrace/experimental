@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.jpg" alt="Experimental" width="480">
+</p>
+
 # Experimental
 
 A small collection of experimental skills I am trying out. Works in progress, things may change or disappear. Copy what you need.
