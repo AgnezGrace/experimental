@@ -1,0 +1,4 @@
+interface:
+  display_name: "Line Artifact Cleanup"
+  short_description: "Remove stray line networks while preserving detail"
+  default_prompt: "Use $line-artifact-cleanup to remove stray web-like lines from this illustration while preserving its intentional linework."

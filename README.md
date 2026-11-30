@@ -9,6 +9,7 @@ A small collection of experimental skills I am trying out. Works in progress, th
 | [sculpted-cel-illustration](skills/sculpted-cel-illustration/SKILL.md) | Create, revise, or critique graphic 2D character illustrations, fantasy portraits, full-body art, visual novel sprites, comic panels, and illustrated posters using clean contours, broad grouped hair and fur, crisp cel shading, restrained detail, and clear visual hierarchy. |
 | [planning](skills/planning/SKILL.md) | Clarify project intent and test whether a plan will work before building; ask the question that changes the decision, plan the first verifiable slice, and replan when a dependency changes. |
 | [i-dont-know](skills/i-dont-know/SKILL.md) | Build or review product interfaces against concrete usability criteria: trim redundant copy, organize crowded navigation, and verify controls, dialogs, and feedback under real interaction. |
+| [line-artifact-cleanup](skills/line-artifact-cleanup/SKILL.md) | Diagnose, prevent, or locally repair unwanted web-like lines in illustrations: tangled micro-strands, connected scratches across skin, spurious mesh in cel shading, while preserving intentional linework. |
 
 ## Install
 
@@ -46,6 +47,7 @@ Download one file, no clone needed:
 - Sculpted Cel Illustration: https://raw.githubusercontent.com/AgnezGrace/experimental/main/skills/sculpted-cel-illustration/SKILL.md
 - Planning: https://raw.githubusercontent.com/AgnezGrace/experimental/main/skills/planning/SKILL.md
 - I-don't-know: https://raw.githubusercontent.com/AgnezGrace/experimental/main/skills/i-dont-know/SKILL.md
+- Line Artifact Cleanup: https://raw.githubusercontent.com/AgnezGrace/experimental/main/skills/line-artifact-cleanup/SKILL.md
 
 Save it as `SKILL.md` inside a folder named after the skill.
 
