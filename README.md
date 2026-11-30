@@ -2,6 +2,14 @@
   <img src="logo.jpg" alt="Experimental" width="480">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/status-experimental-orange" alt="status: experimental">
+  <img src="https://img.shields.io/badge/ai-skills-blue" alt="ai skills">
+  <img src="https://img.shields.io/badge/for-AI%20assistants-blueviolet" alt="for AI assistants">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT">
+  <img src="https://img.shields.io/badge/work--in--progress-yellow" alt="work in progress">
+</p>
+
 # Experimental
 
 A small collection of experimental skills I am trying out. Works in progress, things may change or disappear. Copy what you need.
